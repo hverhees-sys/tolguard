@@ -6,9 +6,9 @@ De website van Tolguard. Alles in de map `public` komt live op https://tolguard.
 
 - De site is één pagina: `public/index.html`, met het logo in `public/img/` en de lettertypen in `public/fonts/`.
 - De site draait bij Cloudflare als Worker `tolguard`. Er is geen build-stap: de map `public` wordt geplaatst zoals hij is.
-- `src/index.js` kijkt bij elk bezoek eerst mee en stuurt de www-variant en andere domeinen door naar tolguard.com.
+- `src/index.js` kijkt bij elk bezoek eerst mee en stuurt de www-variant, andere domeinen en onbeveiligde bezoeken (http) door naar https://tolguard.com.
 - `wrangler.jsonc` vertelt Cloudflare welke map de site is en waar het script staat. De naam in dat bestand moet gelijk blijven aan de naam van de Worker.
-- Is deze repository in Cloudflare aan de Worker gekoppeld (Settings, Builds), dan zet Cloudflare elke wijziging op de branch `main` automatisch live.
+- Deze repository is in Cloudflare aan de Worker gekoppeld (Settings, Builds). Elke wijziging op de branch `main` komt automatisch live, meestal binnen een minuut of twee.
 
 ## Domein en e-mail
 
