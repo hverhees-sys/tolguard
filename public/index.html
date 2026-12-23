@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#060A0D">
+<title>Tolguard | Duty evasion, caught in the data</title>
+<meta name="description" content="Tolguard monitors EU import data for circumvention of anti-dumping duties and turns it into evidence the European Commission, OLAF and customs can act on.">
+<meta property="og:title" content="Duty evasion, caught in the data.">
+<meta property="og:description" content="Trade enforcement intelligence for Europe's protected industries.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tolguard.com/">
+<meta property="og:image" content="https://tolguard.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tolguard.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";src:url(fonts/inter-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fonts/ibm-plex-mono-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--night:#060A0D;--deep:#08222A;--petrol:#0C2E36;--petrol2:#123C45;--ice:#B0E2DE;--paper:#F0F5F4;--ink:#0A1D22;--mute:#465B60;--line:#D3DFDD;--orange:#FF5A1F;--max:1180px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.mono{font-family:"Plex Mono",ui-monospace,monospace;font-weight:600;letter-spacing:.02em}
+.eyebrow{font-size:15px;letter-spacing:0;margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s}
+.btn-primary{background:var(--orange);color:var(--night)}
+.btn-primary:hover{background:#FF7A47}
+.btn-ghost{color:#fff;border:1px solid #4C6A70;background:rgba(6,10,13,.6)}
+.btn-ghost:hover{background:var(--petrol)}
+/* hero */
+.hero{position:relative;background:var(--night);color:#fff;overflow:hidden}
+.hero picture{position:absolute;inset:auto 0 0 0}
+.hero img.ship{display:block;width:100%;height:auto}
+.hero .wrap{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0}
+.top img{height:30px;width:auto;display:block}
+.top .btn{min-height:44px;padding:10px 18px;font-size:15px}
+.say{padding:clamp(28px,3.6vw,60px) 0 29vw}
+h1{font-size:clamp(44px,6.4vw,92px);line-height:1.0;letter-spacing:-.035em;font-weight:700;margin:0 0 24px}
+h1 span{display:block}
+.lead{font-size:clamp(18px,1.5vw,21px);color:#C9D9DA;max-width:36em;margin:0 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:820px){.say{padding:28px 0 calc(66vw + 28px)}}
+/* the load: exactly 8,000 containers, drawn by field.js */
+section.load{background:var(--night);color:#fff;padding-bottom:0}
+.load .intro{color:#C9D9DA;margin-bottom:12px}
+.load .src{margin:0 0 clamp(32px,4vw,48px);font-size:14px;color:#8FA6A9}
+.load b{color:var(--orange);font-weight:600}
+#field{display:block;width:100%;height:clamp(440px,40vw,640px)}
+/* sections */
+section{padding:clamp(64px,9vw,112px) 0}
+h2{font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:700;margin:0 0 20px;max-width:18em}
+.intro{color:var(--mute);max-width:40em;margin:0 0 48px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.card .stat{font-size:clamp(36px,4vw,48px);line-height:1;margin:0 0 16px;color:var(--ink)}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.card p.stat{font-size:clamp(36px,4vw,48px);line-height:1;margin:0 0 16px;color:var(--ink)}
+.sources{margin:28px 0 0;font-size:13px;color:var(--mute)}
+.sources a{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:24px}
+.step h3,.who h3{font-size:22px;letter-spacing:-.01em;margin:0 0 10px}
+.step p,.who p{margin:0;color:var(--mute);font-size:16px}
+.dark{background:var(--petrol);color:#fff}
+.dark .intro{color:#C9D9DA}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.who article{background:var(--petrol2);border:1px solid #1F525C;border-radius:14px;padding:28px}
+.who p{color:#C2D5D6}
+.tag{display:inline-block;font-size:13px;letter-spacing:0;padding:4px 8px;border-radius:4px;margin:0 0 16px;border:1px solid #5E8C92;color:var(--ice)}
+.tag.now{background:var(--ice);border-color:var(--ice);color:var(--ink)}
+.who p.tag.now{color:var(--ink)}.who p.tag{font-size:13px;margin:0 0 16px;color:var(--ice)}
+.pilot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,72px);align-items:end}
+.pilot ul{list-style:none;padding:0;margin:0 0 32px;display:grid;gap:14px}
+.pilot li{display:flex;gap:12px;color:var(--mute)}
+.pilot li::before{content:"";flex:0 0 14px;height:8px;margin-top:9px;border-radius:2px;background:var(--petrol)}
+.box{background:var(--petrol);color:#fff;border-radius:14px;padding:32px}
+.box p{margin:0 0 24px;color:#E3EEED}
+footer{background:var(--deep);color:#B4C8CA;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer img{height:24px;width:auto;display:block}
+footer a{color:#fff}
+footer p{text-align:right}
+footer .legal{font-size:13px;color:#93A9AC}
+@media (max-width:560px){footer p{text-align:left}}
+@media (max-width:960px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.pilot{grid-template-columns:1fr}.cards,.steps{grid-template-columns:1fr}}
+@media (max-width:560px){.who{grid-template-columns:1fr}.top .btn{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<picture>
+<source media="(max-width:820px)" srcset="img/hero-phone.webp" width="1170" height="918">
+<img class="ship" src="img/hero-1920.webp" srcset="img/hero-1920.webp 1920w, img/hero-3840.webp 3840w" sizes="100vw" width="3840" height="1240" fetchpriority="high" alt="A container ship under the cranes at night. From left to right the photo turns into a digital model, in which one container lights up orange.">
+</picture>
+<div class="wrap">
+<nav class="top" aria-label="Main">
+<a href="./" aria-label="Tolguard home"><img src="img/logo-white.svg" alt="Tolguard" width="134" height="30"></a>
+<a class="btn btn-primary" href="mailto:hello@tolguard.com?subject=Leak%20analysis">Request a leak analysis</a>
+</nav>
+<div class="say">
+<h1><span>Duty evasion,</span> <span>caught in the data.</span></h1>
+<p class="lead">Tolguard monitors EU import data for circumvention of anti-dumping duties, and turns it into evidence the European Commission, OLAF and customs can act on.</p>
+<div class="ctas">
+<a class="btn btn-primary" href="mailto:hello@tolguard.com?subject=Leak%20analysis">Request a free leak analysis</a>
+<a class="btn btn-ghost" href="#how">How it works</a>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<section aria-labelledby="problem">
+<div class="wrap">
+<p class="eyebrow mono" style="color:var(--mute)">The problem</p>
+<h2 id="problem">A duty only protects you if it holds.</h2>
+<p class="intro">Europe puts anti-dumping duties on dozens of products, from e-bikes to tyres. Organised networks get around them with false origins, wrong product codes and invoices far below the real price. Every container that slips through undercuts the industry the duty was meant to protect.</p>
+<div class="cards">
+<div class="card"><p class="stat mono">€45 bn</p><p>Estimated damage in the VAT and customs fraud cases the European Public Prosecutor's Office was investigating at the end of 2025.</p></div>
+<div class="card"><p class="stat mono">10–20%</p><p>Of the real value: what fraud networks typically declare to customs, according to the European Public Prosecutor's Office.</p></div>
+<div class="card"><p class="stat mono">52%</p><p>The highest combined duty on Chinese car and van tyres since 5 December 2026. The higher the duty, the stronger the pull to evade it.</p></div>
+</div>
+<p class="sources">Sources: <a href="https://www.eppo.europa.eu/en/media/news/customs-and-vat-fraud-are-reshaping-criminal-ecosystem-eu-eu45-billion-estimated-damage" rel="noopener">EPPO</a>, <a href="https://fd.nl/economie/1623179/e-bikes-in-de-container-fietsbanden-op-de-papieren-hoe-criminelen-het-europese-handelsbeleid-ondermijnen" rel="noopener">Het Financieele Dagblad</a>, <a href="https://www.tyrepress.com/2026/12/eu-finalises-duties-of-up-to-52-per-cent-on-chinese-car-and-van-tyres/" rel="noopener">Tyrepress</a>.</p>
+</div>
+</section>
+
+<section id="how" aria-labelledby="how-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<div class="wrap">
+<p class="eyebrow mono" style="color:var(--mute)">How it works</p>
+<h2 id="how-title">From trade data to a case file.</h2>
+<p class="intro">We start from data that is already public, so a first analysis takes days, not months.</p>
+<div class="steps">
+<div class="step"><h3>Monitor</h3><p>Every month we track import volumes and prices per product code, country of origin and member state of entry.</p></div>
+<div class="step"><h3>Detect</h3><p>We flag the signals of circumvention: sudden surges from transit countries, prices below European production cost, and shifts to codes just outside the measure.</p></div>
+<div class="step"><h3>Act</h3><p>You get an evidence file built for an anti-circumvention request to the European Commission, plus concrete leads for OLAF and national customs.</p></div>
+</div>
+</div>
+</section>
+
+<section class="load" aria-labelledby="load-title">
+<div class="wrap">
+<p class="eyebrow mono" style="color:var(--ice)">The odds</p>
+<h2 id="load-title">One ship. 8,000 containers.</h2>
+<p class="intro">Every block below is one of them. Customs may open just <b>two</b>. Tolguard helps make them the right two.</p>
+<p class="src">Source: <a href="https://fd.nl/economie/1623179/e-bikes-in-de-container-fietsbanden-op-de-papieren-hoe-criminelen-het-europese-handelsbeleid-ondermijnen" rel="noopener">Het Financieele Dagblad</a></p>
+</div>
+<canvas id="field" role="img" aria-label="A field of 8,000 small containers. Two of them are lit orange."></canvas>
+<noscript><style>#field{display:none}</style></noscript>
+</section>
+
+<section class="dark" aria-labelledby="who-title">
+<div class="wrap">
+<p class="eyebrow mono" style="color:var(--ice)">Who it's for</p>
+<h2 id="who-title">Built for the people who lose when duties leak.</h2>
+<p class="intro">We begin with protected industries and their lawyers. The same data later helps everyone in the chain pick the right container.</p>
+<div class="who">
+<article><p class="tag mono now">Now</p><h3>Protected industries</h3><p>Producers and trade associations who fought for a duty and need it to hold.</p></article>
+<article><p class="tag mono now">Now</p><h3>Trade lawyers</h3><p>Data and analysis for complaints and circumvention requests, ready to file.</p></article>
+<article><p class="tag mono">In development</p><h3>Customs brokers and insurers</h3><p>Screen the importer before you file, and keep a record that shows you did.</p></article>
+<article><p class="tag mono">In development</p><h3>Customs authorities</h3><p>Risk signals on importers, routes and containers, for the European Customs Authority and national services.</p></article>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="pilot-title">
+<div class="wrap pilot">
+<div>
+<p class="eyebrow mono" style="color:var(--mute)">Pilot</p>
+<h2 id="pilot-title">Start with one product group.</h2>
+<ul>
+<li>Three months, one product group covered by an EU duty.</li>
+<li>A monthly monitor of where and how the duty leaks.</li>
+<li>One full circumvention analysis you can take to the Commission.</li>
+<li>A fixed fee, with a bonus only if the Commission opens an investigation.</li>
+</ul>
+</div>
+<div class="box">
+<p>Tell us your product group. We'll send a free one-page analysis of where its duty leaks today.</p>
+<a class="btn btn-primary" href="mailto:hello@tolguard.com?subject=Leak%20analysis">Request a free leak analysis</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<img src="img/logo-white.svg" alt="Tolguard" width="107" height="24">
+<p style="margin:0">© 2026 Tolguard · <a href="mailto:hello@tolguard.com">hello@tolguard.com</a><br><span class="legal">Verhees Ventures B.V. · KvK 82825963</span></p>
+</div>
+</footer>
+<script src="field.js" defer></script>
+</body>
+</html>
